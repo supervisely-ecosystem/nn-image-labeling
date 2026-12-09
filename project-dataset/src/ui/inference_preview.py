@@ -723,7 +723,7 @@ def apply_model_to_images(
                     },
                     retries=retries,
                 )[0]
-                validate_ann(pred_json)
+                validate_ann(pred_json.get("annotation", pred_json))
                 ann_pred_json.append(pred_json)
             except Exception as e:
                 sly.logger.info(
